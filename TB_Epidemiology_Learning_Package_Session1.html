@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TB Epidemiology — Learning Package Session 1</title>
+  <style>
+    :root {
+      --primary: #0d47a1;
+      --primary-light: #1976d2;
+      --accent: #00838f;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1a1a1a;
+      --muted: #555;
+      --border: #e0e0e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      margin: 0;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      padding: 2.5rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    h1 {
+      color: var(--primary);
+      font-size: 2.2rem;
+      margin-top: 0;
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 0.5rem;
+    }
+    h2 {
+      color: var(--primary-light);
+      font-size: 1.6rem;
+      margin-top: 2.2rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+    h3 {
+      color: var(--accent);
+      font-size: 1.25rem;
+      margin-top: 1.6rem;
+    }
+    h4 { color: #37474f; margin-top: 1.2rem; }
+    ul, ol { padding-left: 1.4rem; }
+    li { margin-bottom: 0.4rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e3f2fd;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    tr:nth-child(even) { background: #fafafa; }
+    .note, .source, .diagram-note {
+      background: #fff8e1;
+      border-left: 4px solid #ffb300;
+      padding: 0.8rem 1rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+      border-radius: 0 6px 6px 0;
+    }
+    .diagram-note { background: #e8f5e9; border-left-color: #43a047; }
+    .formula {
+      background: #f3e5f5;
+      padding: 0.8rem 1rem;
+      border-radius: 6px;
+      font-family: ui-monospace, Consolas, monospace;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    strong { color: #0d47a1; }
+    .objectives li { margin-bottom: 0.6rem; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 1.5rem 1rem; }
+      h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>TB Epidemiology</h1>
+    <p><em>Learning Package — Session 1</em></p>
+
+    <h2>Learning Objectives</h2>
+    <p>By the end of this session, participants will be able to:</p>
+    <ol class="objectives">
+      <li><strong>Map TB epidemiology to a transmission-model structure</strong> — Distinguish infection from disease; fast from slow progression; reactivation from reinfection; subclinical from clinical disease; treatment and post-treatment states.</li>
+      <li><strong>Explain how heterogeneity changes transmission and intervention impact</strong> — Consider age, sex, HIV, socioeconomic status or risk group, infectiousness, and contact patterns.</li>
+    </ol>
+
+    <h2>Tuberculosis: Basic Facts</h2>
+    <ul>
+      <li><strong>Causative agent:</strong> <em>Mycobacterium tuberculosis</em> (<em>M. tuberculosis</em>).</li>
+      <li><strong>Modes of transmission:</strong> Spread person to person through the air as droplet nuclei (1–5 microns) that can stay suspended for hours.</li>
+      <li><strong>Types of TB:</strong> Pulmonary TB, or extrapulmonary TB in sites such as lymph nodes, pleura, brain, kidneys, bones and joints.</li>
+      <li><strong>(L)TBI vs TB disease:</strong> (Latent) TB infection: infected without disease. TB disease: active, and can be infectious.</li>
+      <li><strong>Drug-resistant TB:</strong> Caused by organisms able to grow in the presence of certain TB drugs; harder to treat.</li>
+    </ul>
+
+    <h2>Routes of TB Transmission</h2>
+    <div class="diagram-note">Diagram showing dominant airborne, less common digestive, and rare cutaneous routes of TB transmission.</div>
+
+    <h3>Dominant route – Airborne / Respiratory (inhalation of droplet nuclei)</h3>
+    <ul>
+      <li>TB bacteria are put into the air when a person with pulmonary or laryngeal TB coughs, speaks, or sings.</li>
+      <li>Droplet nuclei (1–5 μm) can remain suspended for hours.</li>
+      <li>Transmission occurs when another person inhales them. This is the primary and by far the most important route of human-to-human transmission worldwide.</li>
+    </ul>
+
+    <h3>Less common – Digestive (ingestion)</h3>
+    <p>Mainly zoonotic <em>M. bovis</em> via unpasteurized milk or dairy products. Rare for <em>M. tuberculosis</em>. Not a significant driver of human TB epidemics.</p>
+
+    <h3>Rare – Cutaneous (inoculation)</h3>
+    <p>Direct inoculation through broken skin (trauma, tattooing, surgery, lab accident). Primary cutaneous TB. Epidemiologically negligible.</p>
+
+    <div class="source">
+      Sources: WHO. Tuberculosis. https://www.who.int/health-topics/tuberculosis; CDC. Tuberculosis: Causes and How It Spreads. https://www.cdc.gov/tb/causes/
+    </div>
+
+    <h2>Natural History of TB and Why It Matters</h2>
+    <p>The pathway from infection to disease is not a single, uniform process. Understanding its structure is essential for accurate transmission models, intervention evaluation, and burden estimation.</p>
+
+    <h3>Heterogeneous Risk</h3>
+    <ul>
+      <li>Most infected individuals never develop disease.</li>
+      <li>Risk is highest soon after infection and drops sharply thereafter.</li>
+      <li>A single latent compartment fails to capture this.</li>
+    </ul>
+
+    <h3>Fast vs Slow Pathways</h3>
+    <ul>
+      <li>Classic models distinguish rapid progression (primary progressive TB) from slower reactivation.</li>
+      <li>This distinction drives estimates of recent transmission vs remote reactivation.</li>
+    </ul>
+
+    <h3>Spectrum of Disease</h3>
+    <ul>
+      <li>Disease itself is not binary.</li>
+      <li>Individuals can move between minimal, subclinical (infectious but asymptomatic), and clinical states, with possible recovery and clearance.</li>
+    </ul>
+
+    <div class="note">Accurate representation of natural history affects R₀ estimates, the impact of preventive therapy, screening strategies, and the size of the latent reservoir.</div>
+
+    <h2>Classic Two-Latency Structure</h2>
+    <p>Common compartmental representation of fast vs slow progression.</p>
+    <div class="diagram-note">Flowchart of Susceptible → Fast Latent → Slow Latent → Active Disease with progression rates.</div>
+
+    <h3>Abbreviations & Typical Values</h3>
+    <ul>
+      <li><strong>S</strong> = Susceptible</li>
+      <li><strong>Lf</strong> = Fast (recent) latent</li>
+      <li><strong>Ls</strong> = Slow (remote) latent</li>
+      <li><strong>I</strong> = Active (infectious) disease</li>
+      <li><strong>ω<sub>f</sub></strong> = progression rate from Lf (typically 0.1–0.2 /yr or higher)</li>
+      <li><strong>ω<sub>s</sub></strong> = progression rate from Ls (typically 0.0005–0.001 /yr)</li>
+      <li><strong>ε</strong> = transition rate Lf → Ls (often ~0.5–1 /yr so most leave the high-risk window within ~2 years)</li>
+    </ul>
+    <p>This structure reproduces the observed concentration of risk early after infection while allowing a long-term latent reservoir. Parameters are highly sensitive to age, HIV status, and setting — calibrate to local data.</p>
+    <div class="source">Blower et al. Nat Med 1995; Blower et al. Science 1996. Structure and rates standard in subsequent TB transmission models.</div>
+
+    <h2>Modern Spectrum View of Disease</h2>
+    <p>Richards, Houben et al. (Lancet 2023; PNAS 2023). Pathways following infection (simplified).</p>
+    <div class="diagram-note">Flowchart from Infection to Minimal, Subclinical, Clinical states with bidirectional transitions and outcomes of cleared or death.</div>
+
+    <h3>Key Insights for Modelers</h3>
+    <ul>
+      <li>Heterogeneous pathways: rapid progression can occur directly or via the minimal state.</li>
+      <li>In calibrated models, ~92% of individuals self-clear within 10 years; only ~8% progress to disease, with the majority of progression occurring early.</li>
+      <li>Subclinical (asymptomatic but infectious) disease is common and contributes substantially to transmission.</li>
+      <li>Classic fast/slow latent structure remains a useful approximation for many transmission models; the spectrum view adds granularity useful for screening, diagnostic strategies, and detailed natural history.</li>
+      <li>Recovery and regression between disease states are possible; clinical disease is neither inevitable nor irreversible.</li>
+    </ul>
+    <div class="source">Sources: Richards et al. Lancet Glob Health 2023; Sossen et al. Lancet Respir Med 2023; Horton et al. PNAS 2023.</div>
+
+    <h2>Fast vs Slow Progressors</h2>
+    <div class="diagram-note">Original slide diagram comparing fast and slow progressors after M. tuberculosis infection.</div>
+
+    <h3>Fast progressors</h3>
+    <ul>
+      <li>~5% of infected (immunocompetent adults)</li>
+      <li>Progress within 1–2 years of infection</li>
+      <li>Primary progressive / early TB disease</li>
+      <li>High instantaneous risk in the recent-infection window</li>
+      <li>Often modeled via direct pathway or high-rate latent compartment</li>
+    </ul>
+
+    <h3>Slow progressors</h3>
+    <ul>
+      <li>~90–95% of infected contain the infection</li>
+      <li>Enter long-term latent TB infection (LTBI)</li>
+      <li>Low annual reactivation risk (~0.05–0.1% per year)</li>
+      <li>Disease years to decades later (reactivation)</li>
+      <li>Often triggered by immune compromise (HIV, aging, diabetes)</li>
+    </ul>
+    <p>Lifetime risk of active TB in healthy adults is typically 5–10%, with roughly half occurring in the first 2 years after infection. Most models therefore use a fast latent compartment (high progression or rapid transition out) that drains into a slow latent compartment with much lower risk. The “fast” pathway captures recent infection risk; the “slow” pathway captures remote reactivation. Self-clearance of infection is increasingly recognized and reduces the long-term reservoir.</p>
+    <div class="source">Getahun et al. NEJM 2015; Menzies et al. Epidemiology 2021; Dale et al. Lancet Infect Dis 2021; CDC latent TB guidance.</div>
+
+    <h2>TB Infection versus TB Disease</h2>
+    <table>
+      <thead>
+        <tr>
+          <th><em>M. tuberculosis</em> infection</th>
+          <th>TB disease</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Evidence of immune sensitization or inferred infection<br>No necessary symptoms<br>Can persist for years<br>Risk of future disease depends on time since infection, age and immunity<br>Targeted by preventive treatment and some vaccine concepts</td>
+          <td>Pathological process causing clinical or subclinical disease<br>May be infectious or non-infectious<br>Can resolve, progress, be detected, treated, or cause death<br>Generates notifications, prevalence and mortality<br>Targeted by case finding, diagnostics and treatment</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Transmission models need an infection process and a disease process. Collapsing them obscures delayed progression and preventive interventions. The distinction is fundamental for both natural history and intervention targeting.</p>
+
+    <h2>Fast Progression, Slow Progression and Reactivation</h2>
+    <p>Risk is high soon after infection, then declines but does not disappear.</p>
+    <p>A common implementation uses at least two infected states with different progression rates. The exact boundary is a modelling convention. It should match the evidence and the question.</p>
+
+    <h2>Reactivation Is Not Reinfection</h2>
+    <p>They create disease through different pathways and respond differently to interventions.</p>
+    <ul>
+      <li><strong>Remote infection → Endogenous reactivation → TB disease</strong></li>
+      <li><strong>New exposure → Exogenous reinfection → TB disease</strong></li>
+    </ul>
+    <p>Reactivation risk is reduced by preventive treatment and immune restoration. Reinfection risk depends on transmission intensity, contact patterns and partial protection from prior infection. In high-transmission settings, omitting reinfection can overstate the long-term impact of interventions that only prevent reactivation.</p>
+
+    <h2>Disease Is a Spectrum</h2>
+    <p>Subclinical and clinical states affect detection, infectiousness and duration.</p>
+    <ul>
+      <li><strong>Minimal / incipient:</strong> Early pathology; may not meet disease definition</li>
+      <li><strong>Subclinical TB:</strong> Disease present; symptoms absent or not recognized</li>
+      <li><strong>Clinical TB:</strong> Symptoms and/or care-seeking; variable infectiousness</li>
+      <li><strong>Severe TB:</strong> Higher mortality and disability risk</li>
+    </ul>
+    <p>Possible transitions: progression, regression, detection, self-cure / death. Model implication: symptom screening mainly acts on clinical disease; prevalence surveys and sensitive diagnostics may detect earlier states.</p>
+
+    <h2>Care Cascade and Post-Treatment States</h2>
+    <p>Program interventions act on transitions, not just on boxes.</p>
+    <div class="diagram-note">Flowchart of undetected disease through diagnosis, treatment, completion, with branches for recovery, death, relapse and reinfection.</div>
+    <p>Separate post-treatment states when recurrence, residual mortality, disability, or partial immunity matters to the question.</p>
+
+    <h2>Force of Infection Links People to Transmission</h2>
+    <p>Who contacts whom, how often, and with what infectiousness?</p>
+    <div class="formula">λᵢ(t) = β × Σⱼ Cᵢⱼ × Iⱼ(t) / Nⱼ(t)</div>
+    <ul>
+      <li><strong>β:</strong> Transmission probability per effective contact</li>
+      <li><strong>Cᵢⱼ:</strong> Contact or mixing rate between groups i and j</li>
+      <li><strong>Iⱼ:</strong> Number or weighted prevalence of infectious people in group j</li>
+      <li><strong>Nⱼ:</strong> Population size of group j</li>
+    </ul>
+    <p>Heterogeneity can enter through susceptibility, progression, infectiousness, duration, care access, intervention coverage, or mixing. The model must distinguish the group with the greatest exposure from the group contributing most to transmission.</p>
+
+    <h2>Six Dimensions of Population Heterogeneity</h2>
+    <p>Each dimension can change exposure, progression, infectiousness, care pathways, or intervention reach. Stratify only when the dimension is decision-relevant, supported by data, and likely to change the modeled effect.</p>
+    <ul>
+      <li><strong>Age:</strong> Contact patterns; progression risk; disease phenotype; vaccine delivery</li>
+      <li><strong>Sex:</strong> Exposure, care-seeking, diagnosis, prevalence and mortality patterns</li>
+      <li><strong>HIV status:</strong> Progression, reactivation, disease duration, mortality, ART effects</li>
+      <li><strong>Socioeconomic / risk group:</strong> Crowding, undernutrition, occupation, mobility, incarceration, access</li>
+      <li><strong>Infectiousness:</strong> Smear status, cavitation, cough, disease stage, treatment</li>
+      <li><strong>Contact pattern:</strong> Household, school, workplace, community, congregate settings</li>
+    </ul>
+
+    <h2>Why Age Matters</h2>
+    <p>Age changes both epidemiology and the value of interventions. Age-structured models require demographic aging and a contact matrix, not just separate age-specific risks.</p>
+    <ul>
+      <li><strong>0–4:</strong> High risk of severe disease; household contacts dominate. BCG / contact investigation.</li>
+      <li><strong>5–14:</strong> Lower infectious disease burden; school mixing grows. School-based delivery.</li>
+      <li><strong>15–24:</strong> High contact intensity; increasing pulmonary infectious disease. Adolescent vaccination.</li>
+      <li><strong>25–54:</strong> Major contribution to transmission; workplace and household mixing. Case finding / workplace.</li>
+      <li><strong>55+:</strong> Accumulated infection; reactivation and comorbidities increase. TPT / comorbidity care.</li>
+    </ul>
+
+    <h2>Heterogeneity Changes Intervention Impact</h2>
+    <p>The same nominal coverage can produce different population effects.</p>
+    <ul>
+      <li><strong>Universal 60% coverage:</strong> Coverage spread evenly across groups. Moderate impact. May miss groups with highest transmission or progression risk.</li>
+      <li><strong>Target high progression risk:</strong> Prioritize PLHIV, contacts, recent infection. Large individual benefit. May have smaller indirect transmission effect if groups contribute less to transmission.</li>
+      <li><strong>Target high transmission contribution:</strong> Prioritize high-contact or highly infectious groups. Potentially large indirect effect. Operational reach, stigma and equity require scrutiny.</li>
+    </ul>
+    <p>Compare strategies on epidemiological impact, implementation feasibility, equity and uncertainty.</p>
+
+    <h2>Group Exercise: Build a Minimum Viable TB Model</h2>
+    <p>15 minutes in small groups, followed by a 2-minute report-back.</p>
+    <ol>
+      <li><strong>Choose a question:</strong> Adolescent/adult vaccine, active case finding, or preventive treatment</li>
+      <li><strong>Draw states:</strong> Include only states needed to represent the intervention mechanism</li>
+      <li><strong>Add transitions:</strong> Label infection, progression, detection, treatment, recovery, recurrence and death</li>
+      <li><strong>Select heterogeneity:</strong> Choose at least two dimensions and justify them</li>
+      <li><strong>Identify parameters and data:</strong> Mark uncertain or weakly observed quantities</li>
+      <li><strong>Predict one failure mode:</strong> What bias results if a key pathway or group is omitted?</li>
+    </ol>
+    <p><strong>Deliverable:</strong> one annotated map showing states, arrows, stratifiers, intervention entry points and one major assumption.</p>
+
+    <h2>Debrief Checklist</h2>
+    <p>Use these questions to assess whether the structure is fit for purpose.</p>
+    <ul>
+      <li>Does the model separate infection from disease?</li>
+      <li>Can it represent both recent and remote progression?</li>
+      <li>Is reinfection distinguishable from reactivation where needed?</li>
+      <li>Are subclinical, clinical and infectiousness dimensions represented appropriately?</li>
+      <li>Do detection, treatment and post-treatment outcomes match the intervention?</li>
+      <li>Are key population groups and mixing patterns represented?</li>
+      <li>Can available data identify or calibrate the chosen complexity?</li>
+      <li>Could a simpler structure answer the same question?</li>
+    </ul>
+    <p>A defensible model is transparent about what it includes, what it omits, and why those choices are acceptable.</p>
+
+    <footer>
+      TB Epidemiology Learning Package — Session 1<br>
+      Converted to HTML for easy viewing and sharing.
+    </footer>
+  </div>
+</body>
+</html>
